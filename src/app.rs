@@ -1517,9 +1517,9 @@ impl KeyCatchApp {
             ui.label("Symbol im Infobereich anzeigen");
         });
         ui.horizontal(|ui| {
-            ui.add_enabled_ui(self.config.settings.autostart, |ui| {
+            ui.add_enabled_ui(self.config.settings.autostart && self.config.settings.infobereich, |ui| {
                 toggle_switch(ui, &mut self.config.settings.minimiert_starten);
-                ui.label("Minimiert starten (nur mit „Mit Windows starten“)");
+                ui.label("Minimiert starten – nur im Infobereich (nur mit „Mit Windows starten“ und Symbol)");
             });
         });
         ui.label(
@@ -1560,7 +1560,7 @@ impl KeyCatchApp {
             }
         }
         if now.minimiert_starten != before.minimiert_starten {
-            msgs.push(if now.minimiert_starten { "Startet beim Anmelden minimiert." } else { "Startet beim Anmelden geöffnet." });
+            msgs.push(if now.minimiert_starten { "Startet beim Anmelden nur im Infobereich." } else { "Startet beim Anmelden geöffnet." });
         }
         if let Some(e) = err {
             self.error = Some(e);

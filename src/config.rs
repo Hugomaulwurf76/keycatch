@@ -97,7 +97,7 @@ pub struct Settings {
     /// Windows: Hintergrundprogramm mit Symbol im Infobereich (übernimmt die Tastenkombination)
     #[serde(default)]
     pub infobereich: bool,
-    /// Windows: beim automatischen Start das Fenster minimiert in der Taskleiste öffnen
+    /// Windows: beim automatischen Start kein Fenster öffnen, nur das Symbol im Infobereich
     #[serde(default)]
     pub minimiert_starten: bool,
 }

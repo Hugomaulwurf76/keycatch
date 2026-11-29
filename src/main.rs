@@ -55,8 +55,15 @@ fn main() -> eframe::Result {
 
     let clipboard = if capture { read_clipboard() } else { None };
     let config = config::Config::load();
-    // Beim automatischen Start (Windows-Anmeldung) ggf. minimiert öffnen.
-    let start_minimized = has(&["--autostart"]) && config.settings.minimiert_starten;
+    let autostart = has(&["--autostart"]);
+    // Windows: „Minimiert starten“ beim Anmelden = nur das Symbol im Infobereich, kein Fenster.
+    #[cfg(windows)]
+    if autostart && config.settings.minimiert_starten && config.settings.infobereich {
+        tray::run();
+        return Ok(());
+    }
+    // Unter Windows wird das Fenster nie mehr in die Taskleiste minimiert.
+    let start_minimized = cfg!(not(windows)) && autostart && config.settings.minimiert_starten;
     #[cfg(windows)]
     if config.settings.infobereich {
         // Läuft das Hintergrundprogramm schon, beendet sich die neue Instanz sofort.

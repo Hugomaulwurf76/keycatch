@@ -21,7 +21,7 @@ Die Zwischenablage wird dabei nicht verändert, der Key kann danach direkt einge
   - Windows, Programmstart (drei Schiebeschalter):
     - „Mit Windows starten“ – KeyCatch startet beim Anmelden
     - „Symbol im Infobereich anzeigen“ – Hintergrundprogramm unten rechts (Linksklick: Übersicht, Rechtsklick: Menü), übernimmt die Tastenkombination; startet auch ohne Autostart, sobald KeyCatch geöffnet wird
-    - „Minimiert starten“ – nur mit Autostart: das Fenster startet minimiert in der Taskleiste
+    - „Minimiert starten“ – nur mit Autostart und Symbol im Infobereich: beim Anmelden öffnet sich kein Fenster, KeyCatch liegt nur im Infobereich
   - Tastenkombination: Feld anklicken, Kombination drücken
   - Einstellungen auf Standardwerte zurücksetzen (Speicherort, Einträge, PIN und Backup-Codes bleiben erhalten)
 
